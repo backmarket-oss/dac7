@@ -3,6 +3,7 @@ __pycache__
 .venv
 .mypy_cache
 .pytest_cache
+.python-version
 .ruff_cache
 .python-version
 *.json
