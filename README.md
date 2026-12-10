@@ -32,8 +32,8 @@ dac7 encrypt -z -E PROD ${filename} > ${filename}.gz.gpg
 
 This repository is focused on the French version of DAC7, the requirements of
 which have been published by the _Direction générale des Finances publiques_,
-or DGFiP, on November 5, 2025 ([_cahier des charges_ v1.6][dgfip-cdc],
-[schema v1.6][dgfip-schema]
+or DGFiP, on November 9, 2026 ([_cahier des charges_ v1.7][dgfip-cdc],
+[schema v1.7][dgfip-schema]
 :fr:).
 They differ from the
 [original OECD standard][oecd]
@@ -64,7 +64,7 @@ on at least the following points:
 
 For this reason, the French tax authority has provided its own XSD schema.
 Unfortunately, its
-[version v1.6][dgfip-schema]
+[version v1.7][dgfip-schema]
 :fr:
 does not implement all the requirements stated in the
 [specification document][dgfip-cdc] :fr: released at the same time.
@@ -74,7 +74,7 @@ For this reason, we provide a revised version of the French schema in the
 checks:
 
 1. The `version` attribute of the `<dpi:DPI_OECD>` element is mandatory, and
-   its value must be `1.0`, even in the version v1.6 of the DGFiP schema
+   its value must be `1.0`, even in the version v1.7 of the DGFiP schema
 1. The value in a `<dpi:MessageRefId>` element must have between 1 and
    88 characters and contain the SIREN of the platform
 1. The value in a `<ConsQn>`, `<NumbQn>`, `<FeesQn>`, or `<TaxesQn>` element
@@ -217,6 +217,9 @@ when using `dac7 build`:
 - Rule 33: any seller needs to report at least one relevant activity
 - Rule 34-1 and 34-2: a `NOTIN` value is not allowed for a platform or seller
   among other proper Tax Identification Numbers
+- Rule 39: in a corrective declaration, the `CorrDocRefId` of a corrected seller
+  or platform operator must refer to the last valid `DocRefId` of that same
+  entity
 
 To get more help,
 
@@ -358,7 +361,7 @@ make schemas
   - a "naming convention" for the file
 
 [dgfip]: https://www.impots.gouv.fr/transfert-dinformations-en-application-des-dispositifs-dpi-dac7-plateformes-deconomie-collaborative
-[dgfip-cdc]: https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/tiers_declarants/cdc_td_bilateral/cdc-dac7-v.1.6.pdf
+[dgfip-cdc]: https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/tiers_declarants/cdc_td_bilateral/cdc-dac7-v.1.7.pdf
 [dgfip-naming]: https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/tiers_declarants/cdc_td_bilateral/nommage_collecte-dpi-dac7.pdf
-[dgfip-schema]: https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/tiers_declarants/cdc_td_bilateral/schema-xsd-de-collecte-dpi-dac7---revenus-2025.zip
+[dgfip-schema]: https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/tiers_declarants/cdc_td_bilateral/schema-xsd-de-collecte-dpi-dac7---revenus-2026.zip
 [oecd]: https://www.oecd.org/tax/exchange-of-tax-information/model-rules-for-reporting-by-platform-operators-with-respect-to-sellers-in-the-sharing-and-gig-economy.htm
