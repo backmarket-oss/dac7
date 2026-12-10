@@ -12,7 +12,6 @@ https://www.impots.gouv.fr/transfert-dinformations-en-application-des-dispositif
 - [Example 4](4_corrective): Corrective declaration for both the platform operator and one individual seller
 - [Example 5](5_initial_assuming): Initial declaration for a platform operator that assumes the declaration of another
 - [Example 5](6_initial_assumed): Initial declaration for a platform operator whose declaration is assumed by another
-
 Last updated in October 2024, retrieved in November 2024.
 
 Those examples are published under the [Etalab-2.0 license](./LICENSE.md).

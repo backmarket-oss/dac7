@@ -8,6 +8,7 @@ from dac7.models.flat import ReportableIndividualSeller
     [
         # EU
         ("AT", "999999999"),
+        ("BE", "99999999999"),
         ("BG", "9999999999"),
         ("CY", "09999999L"),
         ("CZ", "999999999"),

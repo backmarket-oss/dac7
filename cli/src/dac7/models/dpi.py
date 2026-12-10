@@ -90,8 +90,9 @@ class DpiBirthInfo(DpiBase):
 
 INDIVIDUAL_TIN_PATTERNS = {
     "AT": r"^[0-9]{9}$",
+    "BE": r"^[0-9]{11}$",
     "BG": r"^[0-9]{10}$",
-    "CY": r"^[0-9]{8}[A-Z]$",
+    "CY": r"^[069][0-9]{7}[A-Z]$",
     "CZ": r"^[0-9]{9,10}$",
     "DE": r"^[0-9]{11}$",
     "DK": r"^[0-9]{10}$",
@@ -384,6 +385,14 @@ class DpiOtherPlatformOperators(DpiBase):
     )
 
 
+def _stable_prefix(doc_ref_id: str) -> str:
+    """Extract the stable prefix (OP_<year>_<SIREN>) from a DocRefId."""
+    parts = doc_ref_id.split("_", 3)
+    if len(parts) < 3:
+        raise ValueError(f"DocRefId '{doc_ref_id}' does not match expected format OP_<year>_<SIREN>_<unique>")
+    return "_".join(parts[:3])
+
+
 class DpiBody(DpiBase):
     platform_operator: DpiCorrectablePlatformOperator = pydantic.Field(alias="dpi:PlatformOperator")
     other_platform_operators: Optional[DpiOtherPlatformOperators] = pydantic.Field(
@@ -394,6 +403,27 @@ class DpiBody(DpiBase):
         default_factory=list,
         alias="dpi:ReportableSeller",
     )
+
+    @pydantic.model_validator(mode="after")
+    def check_doc_spec_consistency(self) -> DpiBody:
+        platform_prefix = _stable_prefix(self.platform_operator.doc_spec.doc_ref_id)
+        for seller in self.reportable_sellers:
+            self._check_seller_doc_spec(seller, platform_prefix)
+        return self
+
+    @staticmethod
+    def _check_seller_doc_spec(seller: DpiCorrectableReportableSeller, platform_prefix: str) -> None:
+        corrected_types = (ProdDocSpecType.DATA_CORRECTED, TestDocSpecType.DATA_CORRECTED)
+        doc_spec = seller.doc_spec
+        if doc_spec.doc_type_indic not in corrected_types:
+            return
+        if not doc_spec.doc_ref_id.startswith(f"{platform_prefix}_"):
+            raise ValueError("Corrected seller DocRefId must be associated with the platform operator's DocRefId")
+        if not doc_spec.corr_doc_ref_id or not doc_spec.corr_doc_ref_id.startswith(f"{platform_prefix}_"):
+            raise ValueError(
+                "Corrected seller CorrDocRefId must refer to a previous DocRefId "
+                "associated with the platform operator's declaration"
+            )
 
 
 class DpiDeclaration(DpiBase):
