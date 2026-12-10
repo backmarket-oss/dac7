@@ -1,7 +1,7 @@
 # Examples adapted from the DGFiP specification PDF
 
 All the examples here are adapted from Direction Générale des Finances Publiques,
-_Cahier des charges DPI-DAC7, Revenus 2026, v1.7_:
+_Cahier des charges DPI-DAC7, Revenus 2024, v1.4_:
 https://www.impots.gouv.fr/transfert-dinformations-en-application-des-dispositifs-dpi-dac7-plateformes-deconomie-collaborative
 
 - [Example 1](examples/1_initial_immovable_properties): Initial declaration for a platform operator with one entity
