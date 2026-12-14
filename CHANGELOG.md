@@ -1,5 +1,21 @@
 # Changelog
 
+## [2026.0.0](https://github.com/backmarket-oss/dac7/compare/2025.0.0...2026.0.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* [FXP-2806] updates DAC7 revenue 2026 ([#157](https://github.com/backmarket-oss/dac7/issues/157))
+
+### Features
+
+* [FXP-2806] updates DAC7 revenue 2026 ([#157](https://github.com/backmarket-oss/dac7/issues/157)) ([e8a1c71](https://github.com/backmarket-oss/dac7/commit/e8a1c71bc0324ed1c71135bf8f9fe00e2278b42e))
+
+
+### Bug Fixes
+
+* **renovate:** Fix minimum release age 7 days ([4f88cc5](https://github.com/backmarket-oss/dac7/commit/4f88cc5c7ae99f94fb29f5a14eee6b3c867d2a54))
+
 ## [2025.0.0](https://github.com/backmarket-oss/dac7/compare/2024.4.1...2025.0.0) (2025-11-28)
 
 
